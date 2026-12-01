@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 | 김용석</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand">김용석</a>
+      <nav class="nav" aria-label="메인 내비게이션">
+        <a href="/index.html">홈</a>
+        <a href="/strengths.html">경험</a>
+        <a href="/projects.html">프로젝트</a>
+        <a href="/ai-verification.html">AI 활용</a>
+        <a href="/about.html">배움과 방향</a>
+        <a href="/login" class="nav-login" aria-current="page">로그인</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <div class="env-notice" id="env-notice" role="status" hidden>
+      <p>이 앱 안에서는 지문 로그인이 안 될 수 있어요. 브라우저에서 열어 주세요.</p>
+      <button type="button" class="btn" id="env-open">브라우저에서 열기</button>
+      <button type="button" class="btn btn-ghost" id="env-copy">주소 복사하기</button>
+      <p class="message" id="env-copied" aria-live="polite"></p>
+    </div>
+    <section class="hero">
+      <span class="eyebrow">비공개 영역</span>
+      <h1 id="hero-title">비밀번호 없이<br><em>지문</em>으로 들어가요</h1>
+      <p class="lead" id="hero-lead">패스키로 로그인하세요. 처음이라면 아래에서 패스키를 등록하세요.</p>
+    </section>
+
+    <section class="panel phone-only" aria-labelledby="login-title">
+      <h2 id="login-title">패스키 로그인</h2>
+      <form id="login-form" novalidate>
+        <label for="login-username">사용자 이름</label>
+        <input id="login-username" type="text" autocomplete="username webauthn" maxlength="20" required>
+        <button type="submit" class="btn" id="login-btn">패스키 로그인</button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+      <div class="small-row"><button type="button" class="small-btn" id="reg-toggle" aria-controls="register-panel" aria-expanded="false">패스키 등록</button></div>
+    </section>
+
+    <section class="panel phone-only" id="register-panel" aria-labelledby="reg-title" hidden>
+      <h2 id="reg-title">패스키 등록</h2>
+      <form id="register-form" novalidate>
+        <label for="username">사용자 이름</label>
+        <input id="username" name="username" type="text" autocomplete="username webauthn" maxlength="20" required>
+        <label for="pk-name">이 기기 별명 (선택)</label>
+        <input id="pk-name" name="pk-name" type="text" maxlength="30" placeholder="예: 내 갤럭시">
+        <button type="submit" class="btn" id="register-btn">패스키 등록</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel pc-only" aria-labelledby="qr-title">
+      <h2 id="qr-title">컴퓨터에서 로그인</h2>
+      <p class="sub">QR을 띄우고 핸드폰으로 찍어 승인하면 이 컴퓨터가 로그인돼요. 블루투스는 필요 없어요. 패스키는 핸드폰에서 먼저 만들어 두세요.</p>
+      <button type="button" class="btn" id="qr-btn">QR 만들기</button>
+      <div id="qr-box" class="qr-box" hidden></div>
+      <p id="qr-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="about-note">
+      <p>비밀번호 없이 지문으로 들어가요.</p>
+      <p>서버에는 공개키만 저장돼요. 개인키는 내 기기 밖으로 나가지 않아요.</p>
+      <p>컴퓨터에서는 QR을 찍어 핸드폰으로 승인받아 들어가요.</p>
+    </div>
+  </main>
+  <div class="qr-overlay" id="qr-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal">
+      <h2 id="qr-modal-title">핸드폰으로 QR을 찍어 주세요</h2>
+      <div id="qr-slot"></div>
+      <button type="button" class="btn btn-ghost" id="qr-close">닫기</button>
+    </div>
+  </div>
+  <script src="/assets/device.js"></script>
+  <script src="/assets/passkey.js"></script>
+  <script src="/assets/env.js"></script>
+  <script src="/assets/qr.js"></script>
+  <script src="/assets/reveal.js"></script>
+</body>
+</html>

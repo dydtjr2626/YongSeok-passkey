@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>비공개 영역 | 김용석</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand">김용석</a>
+      <nav class="nav" aria-label="메인 내비게이션">
+        <a href="/index.html">홈</a>
+        <a href="/strengths.html">경험</a>
+        <a href="/projects.html">프로젝트</a>
+        <a href="/ai-verification.html">AI 활용</a>
+        <a href="/about.html">배움과 방향</a>
+        <a href="/private" class="nav-login" aria-current="page">비공개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <section class="hero">
+      <span class="eyebrow" id="private-eyebrow">비공개 영역</span>
+      <h1 id="private-title">불러오는 중</h1>
+      <p class="lead" id="private-lead">승인된 사람만 볼 수 있는 자료예요.</p>
+    </section>
+    <section class="panel" id="blocked-panel" hidden>
+      <h2>잠시 차단되었어요</h2>
+      <p class="sub" id="blocked-reason"></p>
+      <p class="sub" id="blocked-until"></p>
+      <p class="sub">시간이 지나면 저절로 풀려요. 궁금한 점은 아래에 남겨 주세요. 소유자가 확인해요.</p>
+      <label for="inq-text">문의 내용</label>
+      <input id="inq-text" type="text" maxlength="500" placeholder="문의 내용을 적어 주세요">
+      <button type="button" class="btn" id="inq-send">문의 보내기</button>
+      <p id="inq-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel" id="pending-panel" hidden>
+      <h2>승인을 기다리고 있어요</h2>
+      <p class="sub">로그인은 됐어요. 소유자가 승인하면 자료가 보여요. 승인되면 이 화면이 저절로 열려요.</p>
+      <p id="pending-message" class="message" role="status" aria-live="polite"></p>
+      <button type="button" class="btn" id="pending-refresh">지금 확인하기</button>
+    </section>
+    <section id="items" class="stack" aria-live="polite"></section>
+    <section class="panel" id="admin-panel" hidden aria-labelledby="admin-title">
+      <h2 id="admin-title">계정 관리</h2>
+      <p class="sub">승인한 계정만 자료를 볼 수 있어요. 승인은 언제든 취소할 수 있어요.</p>
+      <ul id="admin-list" class="pk-list"></ul>
+      <p id="admin-message" class="message" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-ghost" id="cleanup-btn">7일 지난 승인 대기 계정 정리</button>
+      <div id="admin-extra">
+        <h3>초대 링크</h3>
+        <p class="sub">링크로 패스키를 만든 사람은 바로 승인돼요. 링크는 한 번만 쓸 수 있고 24시간 뒤에 사라져요.</p>
+        <button type="button" class="btn" id="invite-make">초대 링크 만들기</button>
+        <div id="invite-box" class="stack" hidden></div>
+        <p id="invite-result" class="message" role="status" aria-live="polite"></p>
+        <ul id="invite-list" class="pk-list"></ul>
+        <h3>접속 기록</h3>
+        <p class="sub">누가 언제 어떤 기기로 들어왔는지 보여요. 소유자만 볼 수 있어요.</p>
+        <select id="act-user" aria-label="기록을 볼 사람"></select>
+        <ul id="act-list" class="pk-list"></ul>
+      </div>
+      <h3>받은 문의</h3>
+      <ul id="inq-list" class="pk-list"></ul>
+    </section>
+    <section class="panel" id="memo-panel" hidden aria-labelledby="memo-title">
+      <h2 id="memo-title">내 메모</h2>
+      <p class="sub">이 포트폴리오를 보며 적어 두는 나만의 메모예요. 다른 계정에는 보이지 않아요.</p>
+      <label for="memo-text">새 메모</label>
+      <textarea id="memo-text" maxlength="500" rows="3" placeholder="예: 면접에서 물어볼 질문"></textarea>
+      <button type="button" class="btn" id="memo-add">메모 저장</button>
+      <p id="memo-message" class="message" role="status" aria-live="polite"></p>
+      <ul id="memo-list" class="pk-list"></ul>
+    </section>
+    <section class="panel" id="pk-panel" aria-labelledby="pk-title">
+      <h2 id="pk-title">내 패스키</h2>
+      <p class="sub">이 계정으로 로그인할 수 있는 기기예요. 서버에는 공개키만 저장돼요.</p>
+      <ul id="pk-list" class="pk-list"></ul>
+      <label for="pk-name">새 기기 별명 (선택)</label>
+      <input id="pk-name" type="text" maxlength="30" placeholder="예: 내 갤럭시">
+      <button type="button" class="btn" id="pk-add">패스키 추가</button>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel" id="activity-panel" hidden aria-labelledby="act-title">
+      <h2 id="act-title">내 접속 기록</h2>
+      <p class="sub">내 계정으로 들어온 기록이에요. 나만 볼 수 있어요. 내가 한 게 아니라면 소유자에게 알려 주세요.</p>
+      <ul id="my-act-list" class="pk-list"></ul>
+    </section>
+    <button type="button" class="btn btn-ghost" id="logout-btn">로그아웃</button>
+  </main>
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+    <form id="sheet-form" novalidate>
+      <h2 id="sheet-title"></h2>
+      <p class="sub" id="sheet-text"></p>
+      <div id="sheet-fields"></div>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" id="sheet-cancel">취소</button>
+        <button type="submit" class="btn" id="sheet-ok">확인</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/assets/passkey.js"></script>
+  <script src="/assets/reauth.js"></script>
+  <script src="/assets/extras.js"></script>
+  <script src="/assets/private.js"></script>
+  <script src="/assets/reveal.js"></script>
+</body>
+</html>

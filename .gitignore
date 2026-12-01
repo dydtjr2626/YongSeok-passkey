@@ -1,0 +1,9 @@
+.venv/
+data/
+__pycache__/
+*.db
+tests/_login.png
+deploy/*.zip
+deploy/*.yongseok.py
+.claude/
+PLAN.md

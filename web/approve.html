@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 승인 | 김용석</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand">김용석</a>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <div class="env-notice" id="env-notice" role="status" hidden>
+      <p>이 앱 안에서는 지문 로그인이 안 될 수 있어요. 브라우저에서 열어 주세요.</p>
+      <button type="button" class="btn" id="env-open">브라우저에서 열기</button>
+      <button type="button" class="btn btn-ghost" id="env-copy">주소 복사하기</button>
+      <p class="message" id="env-copied" aria-live="polite"></p>
+    </div>
+    <section class="hero">
+      <span class="eyebrow">비공개 영역</span>
+      <h1>컴퓨터 로그인을<br><em>승인</em>할까요?</h1>
+    </section>
+
+    <section class="panel" id="info-panel" hidden>
+      <h2>요청한 컴퓨터</h2>
+      <dl class="kv">
+        <dt>브라우저</dt><dd id="i-client"></dd>
+        <dt>IP 주소</dt><dd id="i-ip"></dd>
+        <dt>요청 시각</dt><dd id="i-time"></dd>
+      </dl>
+    </section>
+
+    <section class="panel" id="login-panel" hidden>
+      <h2>먼저 로그인해 주세요</h2>
+      <p class="sub">승인하려면 이 핸드폰에서 지문으로 로그인해야 해요.</p>
+      <form id="login-form" novalidate>
+        <label for="login-username">사용자 이름</label>
+        <input id="login-username" type="text" autocomplete="username webauthn" maxlength="20" required>
+        <button type="submit" class="btn" id="login-btn">패스키 로그인</button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+      <div class="small-row"><button type="button" class="small-btn" id="reg-toggle" aria-controls="register-panel" aria-expanded="false">처음이에요. 패스키 만들기</button></div>
+    </section>
+
+    <section class="panel" id="register-panel" hidden>
+      <h2>패스키 만들기</h2>
+      <p class="sub">이 핸드폰에서 이름을 정하고 지문으로 패스키를 만들어요. 만든 뒤 바로 컴퓨터를 승인할 수 있어요.</p>
+      <form id="register-form" novalidate>
+        <label for="username">사용자 이름</label>
+        <input id="username" name="username" type="text" autocomplete="username webauthn" maxlength="20" required>
+        <label for="pk-name">이 기기 별명 (선택)</label>
+        <input id="pk-name" name="pk-name" type="text" maxlength="30" placeholder="예: 내 갤럭시">
+        <button type="submit" class="btn" id="register-btn">패스키 만들기</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="approve-panel" hidden>
+      <h2><span id="who"></span> 계정으로 승인</h2>
+      <p class="sub">승인하면 위 컴퓨터가 이 계정으로 로그인돼요.</p>
+      <button type="button" class="btn" id="approve-btn">승인하기</button>
+    </section>
+
+    <p id="status" class="message" role="status" aria-live="polite"></p>
+  </main>
+  <script src="/assets/passkey.js"></script>
+  <script src="/assets/reauth.js"></script>
+  <script src="/assets/env.js"></script>
+  <script src="/assets/approve.js"></script>
+  <script src="/assets/reveal.js"></script>
+</body>
+</html>

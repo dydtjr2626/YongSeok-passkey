@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>초대 | 김용석</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/index.html" class="brand">김용석</a>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <div class="env-notice" id="env-notice" role="status" hidden>
+      <p>이 앱 안에서는 지문 로그인이 안 될 수 있어요. 브라우저에서 열어 주세요.</p>
+      <button type="button" class="btn" id="env-open">브라우저에서 열기</button>
+      <button type="button" class="btn btn-ghost" id="env-copy">주소 복사하기</button>
+      <p class="message" id="env-copied" aria-live="polite"></p>
+    </div>
+    <section class="hero">
+      <span class="eyebrow">초대받았어요</span>
+      <h1>이름을 정하고<br><em>패스키</em>를 만들어요</h1>
+      <p class="lead">비밀번호는 필요 없어요. 이 기기의 지문이나 얼굴 인식으로 만들어요. 만들면 바로 승인돼요.</p>
+    </section>
+
+    <section class="panel" id="invite-panel" hidden>
+      <h2>패스키 만들기</h2>
+      <p class="sub">이 초대 링크는 한 번만 쓸 수 있어요. 만들다가 취소하면 링크는 그대로 남아요.</p>
+      <form id="register-form" novalidate>
+        <label for="username">사용할 이름</label>
+        <input id="username" name="username" type="text" autocomplete="username webauthn" maxlength="20" required>
+        <label for="pk-name">이 기기 별명 (선택)</label>
+        <input id="pk-name" name="pk-name" type="text" maxlength="30" placeholder="예: 내 아이폰">
+        <button type="submit" class="btn" id="register-btn">패스키 만들기</button>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <p id="invite-state" class="message" role="status" aria-live="polite">초대 링크를 확인하고 있어요.</p>
+  </main>
+  <script src="/assets/passkey.js"></script>
+  <script src="/assets/env.js"></script>
+  <script src="/assets/invite.js"></script>
+</body>
+</html>

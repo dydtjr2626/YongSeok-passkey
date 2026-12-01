@@ -1,0 +1,158 @@
+/* 로그인, 승인, 비공개 화면용 스타일. 색과 둥글기는 /css/style.css의 값을 쓴다. */
+.container.narrow { max-width: 560px; margin: 0 auto; padding: 0 20px 96px; }
+.container.narrow .hero { padding: 48px 0 20px; }
+.container.narrow .hero h1 { font-size: clamp(1.9rem, 7vw, 2.6rem); word-break: keep-all; }
+.container.narrow .lead { font-size: 1.05rem; word-break: keep-all; }
+
+/* 회색 둥근 상자 */
+.panel { background: var(--bg-alt); border-radius: var(--radius); padding: 28px 24px; margin-top: 16px; }
+.panel[hidden], .env-notice[hidden], .qr-box[hidden] { display: none; }
+.panel h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; word-break: keep-all; }
+.panel h3 { font-size: 1.05rem; font-weight: 700; margin-top: 28px; }
+.panel .sub { color: var(--text-sub); font-size: 0.97rem; margin: 6px 0 4px; word-break: keep-all; }
+
+/* 입력 */
+.panel label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-sub); margin: 18px 0 8px; }
+.panel input[type="text"] {
+  width: 100%; min-height: 52px; padding: 12px 16px; border: 2px solid transparent; border-radius: var(--radius-sm);
+  background: #fff; font: inherit; font-size: 1rem; color: var(--text);
+}
+.panel input[type="text"]::placeholder { color: var(--text-mute); }
+.panel input[type="text"]:focus-visible { outline: none; border-color: var(--blue); }
+.panel textarea {
+  width: 100%; min-height: 96px; padding: 12px 16px; border: 2px solid transparent; border-radius: var(--radius-sm);
+  background: #fff; font: inherit; font-size: 1rem; color: var(--text); resize: vertical; display: block;
+}
+.panel textarea::placeholder { color: var(--text-mute); }
+.panel textarea:focus-visible { outline: none; border-color: var(--blue); }
+.memo-text { white-space: pre-wrap; word-break: break-word; margin-top: 4px; }
+
+/* 버튼 */
+.btn { justify-content: center; min-height: 52px; font-size: 1rem; }
+.panel .btn, .container.narrow > .btn { margin-top: 20px; width: 100%; }
+a.btn { display: inline-flex; margin-top: 24px; }
+.btn-ghost { background: #fff; color: var(--text-sub); }
+.btn-ghost:hover { background: var(--line); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* 상태 안내: 대기, 취소, 실패를 회색 상자 안에 짧게 */
+.message { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-sm); background: #fff;
+  font-size: 0.95rem; color: var(--text-sub); word-break: keep-all; }
+.panel .message { background: #fff; }
+.message:empty { display: none; }
+.message.error { color: #c2362b; }
+.message.ok { color: var(--blue); font-weight: 600; }
+body > main > .message, .container.narrow > .message { background: var(--bg-alt); }
+
+.countdown { color: #d92d20; font-weight: 800; font-size: 1.15em; font-variant-numeric: tabular-nums; }
+
+/* 로그인 화면 아래 설명 */
+.about-note { margin-top: 28px; padding: 0 4px; color: var(--text-mute); font-size: 0.92rem; line-height: 1.7; word-break: keep-all; }
+.about-note p + p { margin-top: 4px; }
+
+/* 앱 안의 브라우저 안내 */
+.env-notice { background: var(--blue-soft); border-radius: var(--radius); padding: 22px 24px; margin-top: 16px; }
+.env-notice p { color: var(--text); font-weight: 600; word-break: keep-all; }
+.env-notice .btn { margin-top: 14px; width: 100%; }
+.env-notice .message { margin-top: 10px; background: #fff; }
+
+/* 비공개 자료 */
+.stack { display: grid; gap: 12px; margin-top: 8px; }
+.stack .item { background: var(--bg-alt); border-radius: var(--radius); padding: 22px 24px; }
+.stack .item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; word-break: keep-all; }
+.stack .item p { color: var(--text-sub); font-size: 0.95rem; }
+
+/* QR */
+.qr-box { background: #fff; border-radius: var(--radius-sm); padding: 16px; margin-top: 16px; display: flex; justify-content: center; }
+/* QR 그림은 자기 크기 그대로 둔다 (비율을 억지로 바꾸면 그림이 어긋난다) */
+.qr-box svg { display: block; }
+
+/* 요청 정보 */
+.kv { display: grid; grid-template-columns: 6em 1fr; gap: 10px 12px; margin: 16px 0 4px; font-size: 0.95rem; }
+.kv dt { color: var(--text-mute); }
+.kv dd { color: var(--text); font-weight: 600; word-break: break-all; }
+
+/* 목록 (패스키, 계정, 문의) */
+.pk-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+.pk-list li { background: #fff; border-radius: var(--radius-sm); padding: 16px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 8px 12px; }
+.pk-list li > div:first-child { min-width: 0; flex: 1 1 12em; }
+.pk-list .pk-name { font-weight: 700; word-break: break-all; }
+.pk-list .pk-meta { color: var(--text-mute); font-size: 0.88rem; }
+.pk-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -12px; }
+.pk-del, .pk-ok { font-weight: 600; font-size: 0.95rem; padding: 10px 12px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; min-height: 44px; }
+.pk-del { color: #c2362b; }
+.pk-del:hover { background: #fdecea; }
+.pk-ok { color: var(--blue); }
+.pk-ok:hover { background: var(--blue-soft); }
+.panel .subhead { margin-top: 28px; }
+.panel .btn-ghost { margin-top: 16px; }
+#logout-btn { margin-top: 24px; }
+
+/* 스크롤하면 올라오며 나타남 (reveal.js가 켠다. OS의 움직임 줄이기 설정이면 켜지지 않는다) */
+.js .reveal { opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (max-width: 680px) {
+  .container.narrow .hero { padding: 32px 0 12px; }
+  .panel { padding: 24px 20px; }
+  .header-inner { padding: 12px 20px; }
+  .nav { margin-left: 0; }
+}
+
+/* 핸드폰과 컴퓨터에 따라 로그인 화면 구성이 다르다 (device.js) */
+.pc .phone-only { display: none; }
+.phone .pc-only, html:not(.pc):not(.phone) .pc-only { display: none; }
+
+/* 작은 보조 버튼 (패스키 등록 열기) */
+.small-row { display: flex; justify-content: center; margin-top: 18px; }
+.small-btn { font-size: 0.88rem; font-weight: 600; color: var(--text-sub); background: #fff; border-radius: 999px; padding: 10px 18px; min-height: 44px; }
+.small-btn:hover { background: var(--line); }
+.panel[hidden] { display: none; }
+
+/* 소유자 화면: 접는 자료 */
+.fold { margin-top: 16px; background: var(--bg-alt); border-radius: var(--radius); padding: 0 24px; }
+.fold > summary { list-style: none; cursor: pointer; font-weight: 700; padding: 22px 0; min-height: 44px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; float: right; color: var(--blue); font-weight: 800; }
+.fold[open] > summary::after { content: "-"; }
+.fold .stack { margin: 0 0 24px; }
+.fold .stack .item { background: #fff; }
+
+/* 확인과 입력 창 (브라우저 기본 창 대신) */
+.sheet { border: none; border-radius: var(--radius); padding: 28px 24px; width: min(420px, calc(100vw - 32px));
+  margin: auto; background: #fff; color: var(--text); }
+.sheet::backdrop { background: rgba(25, 31, 40, 0.5); }
+.sheet h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; word-break: keep-all; }
+.sheet .sub { color: var(--text-sub); font-size: 0.95rem; margin: 8px 0 0; word-break: keep-all; }
+.sheet label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-sub); margin: 18px 0 0; }
+.sheet input[type="text"] { display: block; width: 100%; min-height: 52px; margin-top: 8px; padding: 12px 16px; border: 2px solid transparent;
+  border-radius: var(--radius-sm); background: var(--bg-alt); font: inherit; font-size: 1rem; color: var(--text); }
+.sheet input[type="text"]:focus-visible { outline: none; border-color: var(--blue); }
+.sheet-actions { display: flex; gap: 8px; margin-top: 24px; }
+.sheet-actions .btn { flex: 1; margin: 0; }
+.sheet .btn-ghost { background: var(--bg-alt); }
+.btn-danger { background: #d92d20; }
+.btn-danger:hover { background: #b42318; }
+
+/* 앱 화면의 위쪽 메뉴: 핸드폰에서는 홈과 현재 메뉴만 둔다 */
+@media (max-width: 680px) {
+  .nav a:not(.nav-login):not(:first-child) { display: none; }
+  .header-inner { flex-wrap: nowrap; }
+  .nav { order: 0; width: auto; margin-left: auto; }
+}
+
+/* QR을 화면 가운데에 띄우는 창 */
+.qr-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(25, 31, 40, 0.5); overflow-y: auto; }
+.qr-overlay[hidden] { display: none; }
+.qr-modal { width: min(440px, 100%); background: var(--bg-alt); border-radius: var(--radius); padding: 28px 24px; margin: auto; }
+.qr-modal h2 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; text-align: center; word-break: keep-all; }
+.qr-modal .qr-box { margin-top: 18px; }
+.qr-modal .message { text-align: center; }
+.qr-modal .btn { width: 100%; margin-top: 16px; background: #fff; }
+
+.panel select { width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; font: inherit; color: var(--text); margin-bottom: 12px; }
+#invite-url { margin-top: 12px; }
+#admin-extra h3 { margin-top: 28px; font-weight: 700; }

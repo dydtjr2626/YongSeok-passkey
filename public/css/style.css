@@ -1,0 +1,326 @@
+/* ==========================================================================
+   디자인 토큰
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f2f4f6;
+  --text: #191f28;
+  --text-sub: #4e5968;
+  --text-mute: #6b7684;
+  --blue: #1b64da;
+  --blue-soft: #e8f3ff;
+  --line: #e5e8eb;
+
+  --font: "Pretendard Variable", Pretendard, "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius: 24px;
+  --radius-sm: 14px;
+  --maxw: 1080px;
+}
+
+/* ==========================================================================
+   움직임 줄이기 (OS 설정을 따름)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   리셋 / 기본
+   ========================================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   헤더
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bg-alt);
+}
+
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav a:hover { background: var(--bg-alt); color: var(--text); }
+.nav a[aria-current="page"] { background: var(--bg-alt); color: var(--text); }
+
+/* ==========================================================================
+   히어로
+   ========================================================================== */
+.hero { padding: 64px 0 40px; }
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 em { font-style: normal; color: var(--blue); }
+
+.lead {
+  margin-top: 20px;
+  max-width: 660px;
+  font-size: 1.1rem;
+  color: var(--text-sub);
+}
+
+/* ==========================================================================
+   섹션 / 그리드 / 상자
+   ========================================================================== */
+.section { padding: 16px 0 56px; }
+
+.section-head { margin-bottom: 24px; }
+.section-head h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.section-head p { margin-top: 6px; color: var(--text-sub); }
+
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-num {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.card h2,
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.card p { color: var(--text-sub); font-size: 0.95rem; line-height: 1.65; }
+
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.steps dt {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+.steps dd {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-sub);
+}
+
+.card .link { margin-top: auto; }
+
+/* 경험 페이지: 가로로 넓은 상자 (왼쪽 제목, 오른쪽 내용) */
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.card-wide { flex-direction: row; gap: 48px; padding: 40px 36px; }
+.card-wide .card-head { flex: 0 0 220px; display: flex; flex-direction: column; gap: 12px; }
+.card-wide .steps { flex: 1; gap: 22px; }
+.card-wide .card-body { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.card-wide .card-body .steps { flex: none; }
+.card-wide .card-head h2 { font-size: 1.5rem; }
+.card-wide .card-head h2, .card-wide .card-head h3 { word-break: keep-all; }
+
+.link {
+  font-weight: 700;
+  color: var(--blue);
+}
+.link:hover { text-decoration: underline; }
+
+/* 단계 상자 (흰 배경 위의 회색 상자가 아니라 반대로) */
+.card-white {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+/* 안내 박스 */
+.notice {
+  background: var(--blue-soft);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+}
+.notice h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+.notice p { color: var(--text-sub); font-size: 0.95rem; }
+.notice .link { display: inline-block; margin-top: 12px; }
+
+/* 프로젝트 화면 캡처 */
+.shot { margin: 4px 0 0; }
+.shot img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.shot-wide img { max-width: 100%; }
+.plain-list { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.shot figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--text-mute); }
+
+/* 도구 이름 칩 */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tag {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+/* 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+.btn:hover { background: #1957c2; }
+
+.cta { padding: 8px 0 64px; }
+
+/* ==========================================================================
+   스크롤 등장 애니메이션 (JS가 켜져 있고 움직임을 줄이지 않았을 때만)
+   ========================================================================== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   푸터
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--bg-alt);
+  padding: 32px 0 48px;
+  color: var(--text-mute);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   반응형
+   ========================================================================== */
+@media (max-width: 900px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+  .header-inner { flex-wrap: wrap; gap: 8px 12px; padding: 12px 16px; }
+  .nav { order: 3; width: 100%; overflow-x: auto; }
+  .nav a { white-space: nowrap; }
+
+  .container { padding: 0 16px; }
+  .hero { padding: 40px 0 28px; }
+  .card { padding: 26px 22px; }
+  .card-wide { flex-direction: column; gap: 20px; padding: 26px 22px; }
+  .card-wide .card-head { flex: none; }
+  .notice { padding: 22px; }
+}
+
+/* 로그인 링크: 메뉴 오른쪽 끝, 파란 강조 */
+.nav { margin-left: auto; }
+.nav a.nav-login { color: var(--blue); font-weight: 700; }
+.nav a.nav-login:hover { background: var(--blue-soft); color: var(--blue); }
